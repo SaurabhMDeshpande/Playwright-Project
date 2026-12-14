@@ -1,0 +1,11 @@
+services:
+  tests:
+    build: .
+    image: playwright-study-tests
+    ipc: host          # recommended by Playwright to avoid Chromium crashes
+    init: true
+    environment:
+      - CI=true
+    volumes:
+      # Reports are copied here on your machine after the run
+      - ./reports:/reports

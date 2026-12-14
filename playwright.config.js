@@ -28,7 +28,7 @@ export default defineConfig({
  use: {
 
     browserName : 'chromium',
-    headless : false,
+    headless : !!process.env.CI, // headless in Docker/CI, headed locally
     screenshot : 'on',
     trace : 'on',//off,on
     
