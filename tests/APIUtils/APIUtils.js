@@ -23,7 +23,7 @@ class APIUtils {
             );
         }
 
-        const email = responseBody.user;
+        const email = responseBody.user?.email;
 
         if (!email) {
             throw new Error("Email not found in registration response");

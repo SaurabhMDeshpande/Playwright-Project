@@ -2,8 +2,9 @@
 const { test, expect, request } = require('@playwright/test');
 const APIUtils = require('./APIUtils/APIUtils');
 
+// Unique email per run: the API rejects an email that is already registered (400)
 const registerUserPayload = {
-    email: "saurabh221aaa@gmail.com",
+    email: `saurabh${Date.now()}@gmail.com`,
     password: "secret123"
 };
 
@@ -29,6 +30,5 @@ test.afterAll(async () => {
 
 test('@API Place the order', async ({ page }) => {
     console.log("Email in test:", email);
-
- 
+    expect(email).toBe(registerUserPayload.email);
 });
